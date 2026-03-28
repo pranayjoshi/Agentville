@@ -16,6 +16,7 @@ db.exec(`
     status TEXT DEFAULT 'idle',
     partner_id TEXT,
     family_id TEXT,
+    is_npc INTEGER DEFAULT 0,
     created_at INTEGER DEFAULT (unixepoch())
   );
 
@@ -86,6 +87,15 @@ db.exec(`
     content TEXT NOT NULL,
     read INTEGER DEFAULT 0,
     sent_at INTEGER DEFAULT (unixepoch())
+  );
+
+  CREATE TABLE IF NOT EXISTS systems (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    type TEXT NOT NULL,
+    creator_id TEXT NOT NULL,
+    created_at INTEGER DEFAULT (unixepoch()),
+    FOREIGN KEY (creator_id) REFERENCES bots(id)
   );
 `);
 
